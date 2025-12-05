@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pincode Crop Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="explore">
+
+  <!-- ================= NAVBAR ================= -->
+  <div class="navbar">
+    <button onclick="window.location.href='/'">Home</button>
+    <button onclick="window.location.href='/read'">Explore</button>
+    <button onclick="window.location.href='/dashboard'">Dashboard</button>
+  </div>
+
+  <!-- ================= MAIN CONTAINER ================= -->
+  <div class="container">
+    <h1>🌾 Pincode Crop Finder</h1>
+    <form id="pincodeForm">
+      <input type="text" id="pincode" name="pincode" placeholder="Enter your Pincode" required>
+      <button type="submit">Find Crop</button>
+    </form>
+
+    <!-- RESULT SECTION (inside same box) -->
+    <div id="result" style="margin-top: 25px; display: none;margin-bottom: 20px; color:#2e7d32">
+      <h2>🌱 Result</h2>
+      <p><strong>Soil Type:</strong> <span id="soil"></span></p>
+      <p><strong>Main Crop:</strong> <span id="crop"></span></p>
+      <p><strong>Intercrop:</strong> <span id="intercrop"></span></p>
+    </div>
+  </div>
+
+  <!-- ================= SCRIPT ================= -->
+  <script>
+    document.getElementById('pincodeForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const pincode = document.getElementById('pincode').value;
+      const response = await fetch('/get_result', {
+        method: 'POST',
+        body: new URLSearchParams({ pincode }),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+      });
+
+      const data = await response.json();
+
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('soil').textContent = data.soil;
+      document.getElementById('crop').textContent = data.crop;
+      document.getElementById('intercrop').textContent = data.intercrop;
+    });
+  </script>
+</body>
+</html>

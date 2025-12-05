@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Crop Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <button onclick="window.location.href='/'">🏠 Home</button>
+    <button onclick="window.location.href='/read'">Explore</button>
+    <button onclick="window.location.href='/dashboard'">Dashboard</button>
+  </nav>
+
+  <!-- About Content -->
+  <div class="container">
+    <h2>🌱 About Crop Finder</h2>
+    <p>
+      Crop Finder is a web application designed to help farmers and agricultural enthusiasts 
+      make informed decisions about crop selection and intercropping based on their location 
+      (pincode) or soil type in TamilNadu.
+    </p>
+
+    <h3>Features:</h3>
+    <ul>
+      <li>🔹 Get crop and intercrop recommendations by entering your pincode.</li>
+      <li>🔹 Upload soil images to detect soil type and get suitable crop suggestions.</li>
+      <li>🔹 Visualize crop analysis and soil information through the dashboard.</li>
+      <li>🔹 User-friendly interface with responsive design and interactive elements.</li>
+    </ul>
+
+    <h3>How to Use:</h3>
+    <ol>
+      <li>Go to the <strong>Explore</strong> page to enter your pincode or upload a soil image.</li>
+      <li>Click <strong>Submit</strong> to see the recommended crop and intercrop for your region.</li>
+      <li>Visit the <strong>Dashboard</strong> to see visual insights and PDF reports.</li>
+    </ol>
+
+    <h3>About the Team:</h3>
+    <p>
+      This application is developed as an educational project to demonstrate data-driven 
+      agricultural decision support using Python, Flask, and data visualization tools.
+    </p>
+  </div>
+</body>
+</html>

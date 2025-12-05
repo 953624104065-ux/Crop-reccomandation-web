@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore - Crop Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="explore">
+
+  <div class="container">
+    <h1>🌾 Explore Crop & Soil Info</h1>
+
+    <!-- ✅ Add enctype for image upload -->
+    <form action="/result" method="POST" enctype="multipart/form-data">
+
+      <!-- Pincode input -->
+      <input type="text" name="pincode" placeholder="Enter 6-digit Pincode">
+
+      <h3 style="color:white; margin:10px 0;">OR</h3>
+
+      <!-- Image upload -->
+      <label style="color:white;">Upload a Soil Image:</label><br>
+      <input type="file" name="soil_image" accept="image/*" style="margin-top:10px;">
+
+      <br><br>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+<h2>🌍 Get Crop Recommendation by Live Location</h2>
+
+<button id="locate-btn">📍 Use My Live Location</button>
+
+<div id="live-result" style="margin-top:20px; font-size:18px; color:#2e7d32;"></div>
+
+<script>
+document.getElementById("locate-btn").addEventListener("click", () => {
+    if (navigator.geolocation) {
+        document.getElementById("live-result").innerHTML = "⏳ Getting your location...";
+        navigator.geolocation.getCurrentPosition(success, error);
+    } else {
+        alert("❌ Geolocation not supported on this device.");
+    }
+});
+
+function success(position) {
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+
+    fetch("/get_location_result", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ latitude: lat, longitude: lon })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("live-result").innerHTML = `
+            <b>📍 Location Detected!</b><br>
+            🧱 Soil Type: <b>${data.soil}</b><br>
+            🌾 Crop: <b>${data.crop}</b><br>
+            🌱 Intercrop: <b>${data.intercrop}</b>
+        `;
+    })
+    .catch(err => {
+        document.getElementById("live-result").innerHTML = "⚠️ Unable to fetch data.";
+    });
+}
+
+function error() {
+    document.getElementById("live-result").innerHTML = "❌ Location access denied.";
+}
+</script>
+
+</body>
+</html>

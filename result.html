@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="result-container">
+    <h2>🌿 Soil Type:</h2>
+    <p>{{ soil }}</p>
+    <h2>🌾 Main Crop:</h2>
+    <p>{{ crop }}</p>
+    <h2>🌱 Intercrop:</h2>
+    <p>{{ intercrop }}</p>
+    <br>
+    <button onclick="window.location.href='/'">Back to Home</button>
+  </div>
+</body>
+</html>

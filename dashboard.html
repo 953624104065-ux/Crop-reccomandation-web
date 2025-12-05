@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-page">
+
+  <nav class="navbar">
+    <button onclick="window.location.href='/'">🏠 Home</button>
+  </nav>
+
+  <div class="dashboard-container">
+    <h2>📊 Crop Dashboard</h2>
+    <div class="dashboard-bar">
+      <img src="{{ url_for('static', filename='db.jpg') }}" alt="Dashboard Image" class="zoom-img">
+    </div>
+  </div>
+
+</body>
+</html>
